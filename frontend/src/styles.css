@@ -197,3 +197,18 @@ tr.warn td:first-child::before { content: '⚠ '; }
   .bars { gap: 6px; }
   .bar-value { font-size: .72rem; }
 }
+
+/* интерактивная 3D-модель */
+.model3d-wrap { position: relative; }
+.model3d canvas { touch-action: none; }
+.model3d-tip { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .15s; background: var(--green-dark); color: #fff; font-size: .9rem; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+.model3d-step, .model3d-info { position: absolute; top: 12px; left: 12px; right: 12px; background: rgba(20, 74, 57, .92); color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 1rem; line-height: 1.4; }
+.model3d-step { font-weight: 700; }
+.model3d-info strong { display: block; color: var(--gold); margin-bottom: 2px; }
+.model3d-info span { font-size: .92rem; }
+.model3d-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 10px 4px 2px; }
+.model3d-bar .btn { padding: 10px 16px; }
+.model3d-bar .chip { background: #fff; font-size: .95rem; padding: 8px 14px; }
+.model3d-bar .chip.active, .model3d-bar .chip:hover { background: var(--green); color: #fff; }
+.model3d-bar button:disabled { opacity: .55; cursor: default; }
+@media (max-width: 600px) { .model3d-bar .chip { padding: 7px 10px; font-size: .88rem; } }
