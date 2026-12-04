@@ -7,6 +7,7 @@
   Employee 1—N CashOperation           (удаления, скидки на кассе)
   Subscription                         (подписка на Tabys через Stripe)
 """
+import datetime as _dt
 from datetime import date, datetime
 
 from sqlalchemy import Date, DateTime, Float, ForeignKey, Integer, String, UniqueConstraint
@@ -70,7 +71,7 @@ class StockUsage(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     ingredient_id: Mapped[int] = mapped_column(ForeignKey("ingredients.id"), index=True)
     qty: Mapped[float] = mapped_column(Float)
-    date: Mapped[date] = mapped_column(Date, index=True)
+    date: Mapped[_dt.date] = mapped_column(Date, index=True)  # _dt.date: имя поля совпадает с типом (важно для Python 3.9)
 
 
 class CashOperation(Base):
