@@ -39,6 +39,10 @@ await check('home', '/', 'находит, где теряются деньги',
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
   await page.mouse.down(); await page.mouse.move(box.x + box.width / 2 + 120, box.y + box.height / 2); await page.mouse.up()
   console.log(`  3D canvas ${Math.round(box.width)}×${Math.round(box.height)} — вращение мышкой ок`)
+  await page.getByRole('button', { name: '▶ Показать заказ' }).click()
+  await page.getByText('Шаг 1 из 5').waitFor({ timeout: 8000 })
+  await page.getByText('Шаг 2 из 5').waitFor({ timeout: 12000 })
+  console.log('  3D-сценарий заказа запускается и идёт по шагам')
 })
 await check('dashboard', '/dashboard', 'Выручка за 7 дней')
 await check('menu', '/menu', 'Бешбармак', async () => {
